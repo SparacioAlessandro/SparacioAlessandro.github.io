@@ -431,6 +431,48 @@
         .registry-body h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.5rem; color: var(--c-text); margin-bottom: 0.6rem; line-height: 1.25; }
         .registry-body p { color: var(--c-text-secondary); font-size: 0.95rem; line-height: 1.7; margin-bottom: 1.2rem; }
         .registry-facts { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.35rem; }
+
+        /* ---------- SOMA (Dec 2026 redesign) ---------- */
+        .soma-feature { overflow: hidden; border-top: 5px solid var(--c-accent); }
+        .soma-feature-visual { background: radial-gradient(ellipse at center, #ffffff 0%, #f1f6f3 70%, #e6efea 100%); display: flex; justify-content: center; align-items: center; padding: 1.25rem 1.5rem 0.5rem; border-bottom: 1px solid var(--c-border); }
+        .soma-feature-visual img { width: 100%; max-width: 680px; height: auto; display: block; mix-blend-mode: multiply; }
+        html.dark .soma-feature-visual { background: radial-gradient(ellipse at center, #f4f8f5 0%, #e3ece6 100%); }
+        .soma-feature-body { display: grid; grid-template-columns: 1fr; gap: 2rem; padding: 2rem 1.6rem 2.2rem; }
+        @media (min-width: 900px) { .soma-feature-body { grid-template-columns: 1.45fr 1fr; gap: 2.6rem; padding: 2.4rem 2.6rem 2.6rem; } }
+        .soma-feature .expansion-lead { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.35rem, 2.4vw, 1.7rem); color: var(--c-text); line-height: 1.25; margin-bottom: 1rem; }
+        .soma-feature .soma-pitch { margin-bottom: 1rem; }
+        .soma-feature .badge-row { margin-top: 0.4rem; }
+        .soma-feature-side { display: flex; flex-direction: column; gap: 1rem; }
+        .soma-stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+        .soma-stat-tile { background: var(--c-accent-light); border: 1px solid var(--c-border); border-radius: 14px; padding: 0.95rem 1rem 0.85rem; }
+        .soma-stat-tile .n { display: block; font-family: var(--font-display); font-size: 2.1rem; line-height: 1; color: var(--c-accent); }
+        .soma-stat-tile .l { display: block; font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.06em; color: var(--c-text-muted); margin-top: 0.35rem; text-transform: uppercase; }
+        .soma-cta { justify-content: center; padding: 0.85rem 1.5rem; font-size: 0.95rem; }
+        .soma-side-links { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+        .soma-side-links .btn-ghost-sm { flex: 1; justify-content: center; }
+        .soma-why { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-top: 1.25rem; }
+        @media (min-width: 640px) { .soma-why { grid-template-columns: repeat(2, 1fr); } }
+        @media (min-width: 1000px) { .soma-why { grid-template-columns: repeat(4, 1fr); } }
+        .why-tile { padding: 1.35rem 1.3rem 1.3rem; }
+        .why-tile:hover, .how-card:hover { transform: translateY(-3px); }
+        .why-icon { width: 42px; height: 42px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; background: var(--c-accent-light); color: var(--c-accent); font-size: 1.05rem; margin-bottom: 0.8rem; }
+        .why-tile h4 { font-family: var(--font-display); font-weight: 400; font-size: 1.12rem; color: var(--c-text); line-height: 1.3; margin-bottom: 0.35rem; }
+        .why-tile p { font-size: 0.88rem; color: var(--c-text-secondary); line-height: 1.6; }
+        .how-media { background: linear-gradient(180deg, #ffffff 0%, #f1f6f3 100%); padding: 0.5rem; }
+        html.dark .how-media { background: linear-gradient(180deg, #f4f8f5 0%, #e3ece6 100%); }
+        .pair-mid-badge { width: 46px; height: 46px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--c-surface-solid); border: 1.5px solid var(--c-border); box-shadow: var(--c-card-shadow); }
+        .pair-card blockquote { font-family: var(--font-display); font-style: italic; font-size: 1.05rem; }
+
+        /* ---------- Seasonal (1 Dec – 6 Jan, set by script) ---------- */
+        .holiday-chip { display: none; align-items: center; gap: 0.5rem; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; color: #fff; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.22); padding: 0.4rem 0.9rem; border-radius: 50px; margin-bottom: 1.1rem; backdrop-filter: blur(6px); }
+        .holiday-chip i { color: #f2c86b; }
+        html.holiday .holiday-chip { display: inline-flex; opacity: 0; animation: fadeUp 0.8s 0.1s forwards; }
+        .logo-flake { display: none; font-size: 0.8rem; color: var(--c-coral); margin-left: 0.35rem; vertical-align: 0.25em; }
+        html.holiday .logo-flake { display: inline; }
+        .snow { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+        .flake { position: absolute; top: -12px; color: rgba(255,255,255,0.75); user-select: none; animation: snowfall linear infinite; }
+        @keyframes snowfall { 0% { transform: translate3d(0,-10px,0) rotate(0deg); opacity: 0; } 10% { opacity: 1; } 100% { transform: translate3d(var(--drift),105vh,0) rotate(220deg); opacity: 0.2; } }
+        @media (prefers-reduced-motion: reduce) { .snow { display: none; } }
     </style>
 
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-FPT71FLL2X"></script>
@@ -446,7 +488,7 @@
 
     <header id="main-header">
         <div class="header-inner">
-            <a href="/" class="logo">Alessandro Sparacio<span>,</span> Ph.D.</a>
+            <a href="/" class="logo">Alessandro Sparacio<span>,</span> Ph.D.<i class="fas fa-snowflake logo-flake" aria-hidden="true"></i></a>
             <nav class="desktop-nav" aria-label="Main navigation">
                 <a href="#about" class="nav-link">About</a>
                 <a href="#research" class="nav-link">Research</a>
@@ -483,8 +525,10 @@
                     sizes="100vw" alt="" decoding="async" fetchpriority="high">
             </div>
             <div class="bubbles" aria-hidden="true" id="bubbles-container"></div>
+            <div class="snow" aria-hidden="true" id="snow-container"></div>
             <div class="hero-content">
                 <div class="hero-text">
+                    <span class="holiday-chip"><i class="fas fa-snowflake" aria-hidden="true"></i> Season’s greetings from Singapore · wishing you a calm and restful break</span>
                     <p class="overline">A*STAR Institute for Human Development and Potential — Singapore</p>
                     <h1>Research Scientist &amp;<br>Principal Investigator</h1>
                     <p class="hero-lede">I build mental-health interventions that are scalable enough to reach people who need them, and rigorous enough to tell us why they work — through multi-site trials, mechanistic designs, and open research infrastructure.</p>
@@ -564,33 +608,44 @@
                 <h2 class="section-title reveal">SOMA</h2>
                 <p class="section-subtitle reveal">A free, open library of mindfulness scripts and audio, each one paired with a validated, structurally matched active control.</p>
 
-                <article class="glass-card soma-hero reveal">
-                    <div class="soma-visual">
+                <article class="glass-card soma-feature reveal">
+                    <div class="soma-feature-visual">
                         <img src="soma-library.jpg" alt="The SOMA library: six attitudinal themes connect through a central mindfulness practice to open scripts, audio files and matched session pairs." decoding="async" loading="lazy" width="1600" height="900">
                     </div>
-                    <div class="soma-body">
-                        <span class="soma-eyebrow">Open research infrastructure</span>
-                        <div class="badge-row">
-                            <span class="badge">Free to use</span>
-                            <span class="badge">CC BY-NC-SA 4.0</span>
-                            <span class="badge">Pre-registered validation</span>
+                    <div class="soma-feature-body">
+                        <div class="soma-feature-text">
+                            <span class="soma-eyebrow">Open research infrastructure</span>
+                            <h3 class="expansion-lead">Standardized Open-source Mindfulness Architecture</h3>
+                            <p class="soma-pitch">Mindfulness research has two persistent problems: every lab builds its own materials, and almost nobody has a control condition that holds attention constant without bringing mindfulness back in. <strong>SOMA solves both.</strong> Every mindfulness script comes with a structurally matched active control: same length, same narrator, same pacing, a different object of attention.</p>
+                            <p class="soma-pitch">Designed with three certified mindfulness teachers, it is written for the participants this research usually leaves out, and every asset carries a code and a version, so different labs can run, and cite, exactly the same intervention.</p>
+                            <div class="badge-row">
+                                <span class="badge">Free to use</span>
+                                <span class="badge">CC BY-NC-SA 4.0</span>
+                                <span class="badge">Pre-registered validation</span>
+                            </div>
                         </div>
-                        <h3 class="expansion-lead">Standardized Open-source Mindfulness Architecture</h3>
-                        <p class="soma-pitch">If you run mindfulness studies, you know the two hardest problems: everyone builds their own materials, and almost nobody has a control condition that holds attention constant without smuggling mindfulness back in. <strong>SOMA gives you both halves of the experiment.</strong> Every mindfulness script comes with a structurally matched active control: same length, same narrator, same pacing, a different object of attention. Use the mindfulness sessions, the controls, or the matched pair.</p>
-                        <p class="soma-pitch">It was built for participants usually excluded from this research: Grade 5–6 reading level, no quiet room required, no prior experience assumed, secular throughout. Every asset carries a code and a version, so different labs can run, and cite, exactly the same intervention.</p>
-                        <div class="soma-stats">
-                            <div><span class="soma-stat-n">88</span><span class="soma-stat-l">Open assets</span></div>
-                            <div><span class="soma-stat-n">16</span><span class="soma-stat-l">Matched pairs</span></div>
-                            <div><span class="soma-stat-n">6</span><span class="soma-stat-l">Thematic families</span></div>
-                            <div><span class="soma-stat-n">360</span><span class="soma-stat-l">Validation N</span></div>
-                        </div>
-                        <div class="soma-links">
-                            <a href="https://sparacioalessandro.com/SOMA" target="_blank" rel="noopener" class="btn">Explore the library <i class="fas fa-arrow-right"></i></a>
-                            <a href="https://osf.io/preprints/psyarxiv/cp67b_v1" target="_blank" rel="noopener" class="btn-ghost-sm"><i class="fas fa-file-lines"></i> Preprint</a>
-                            <a href="https://osf.io/m76cg" target="_blank" rel="noopener" class="btn-ghost-sm"><i class="fas fa-flask"></i> OSF repository</a>
-                        </div>
+                        <aside class="soma-feature-side">
+                            <div class="soma-stat-grid">
+                                <div class="soma-stat-tile"><span class="n">88</span><span class="l">Open assets</span></div>
+                                <div class="soma-stat-tile"><span class="n">16</span><span class="l">Matched pairs</span></div>
+                                <div class="soma-stat-tile"><span class="n">6</span><span class="l">Thematic families</span></div>
+                                <div class="soma-stat-tile"><span class="n">360</span><span class="l">Validation N</span></div>
+                            </div>
+                            <a href="https://somamindfulness.org" target="_blank" rel="noopener" class="btn soma-cta">Explore the library <i class="fas fa-arrow-right"></i></a>
+                            <div class="soma-side-links">
+                                <a href="https://osf.io/preprints/psyarxiv/cp67b_v1" target="_blank" rel="noopener" class="btn-ghost-sm"><i class="fas fa-file-lines"></i> Preprint</a>
+                                <a href="https://osf.io/m76cg" target="_blank" rel="noopener" class="btn-ghost-sm"><i class="fas fa-flask"></i> OSF repository</a>
+                            </div>
+                        </aside>
                     </div>
                 </article>
+
+                <div class="soma-why">
+                    <div class="glass-card why-tile reveal reveal-delay-1"><span class="why-icon"><i class="fas fa-scale-balanced"></i></span><h4>A matched control for every session</h4><p>Same length, structure and voice. Only the object of attention changes.</p></div>
+                    <div class="glass-card why-tile reveal reveal-delay-2"><span class="why-icon"><i class="fas fa-universal-access"></i></span><h4>Built for inclusion</h4><p>Grade 5–6 reading level, secular, no quiet room or prior experience needed.</p></div>
+                    <div class="glass-card why-tile reveal reveal-delay-3"><span class="why-icon"><i class="fas fa-barcode"></i></span><h4>Coded and versioned</h4><p>Every asset has a public code, so any condition can be re-run exactly.</p></div>
+                    <div class="glass-card why-tile reveal reveal-delay-4"><span class="why-icon"><i class="fas fa-circle-check"></i></span><h4>Validated and open</h4><p>Tested in a pre-registered RCT (N = 360) and free for non-commercial use.</p></div>
+                </div>
 
                 <h3 class="soma-block-title reveal">How the library is built</h3>
                 <p class="soma-block-sub reveal">Each session is a short thematic introduction, a neutral transition and a ten-minute practice, about twelve minutes in total.</p>
@@ -630,7 +685,7 @@
                         <span class="pair-code">SOMA-M-T01A-P01</span>
                         <blockquote>“Do not search for anything special. Just gently notice what you see.”</blockquote>
                     </article>
-                    <div class="pair-mid" aria-hidden="true"><i class="fas fa-right-left"></i>MATCHED</div>
+                    <div class="pair-mid" aria-hidden="true"><span class="pair-mid-badge"><i class="fas fa-right-left"></i></span>MATCHED</div>
                     <article class="glass-card pair-card control">
                         <span class="pair-tag">ACTIVE CONTROL</span>
                         <h4>Environmental Survey</h4>
@@ -721,40 +776,36 @@
                         <article class="glass-card talk-row reveal">
                             <div class="talk-date"><b>Nov</b><span>26–28, 2026</span></div>
                             <div class="talk-main">
-                                <span class="flag-upcoming">Upcoming</span>
-                                <h3>Presenting SOMA at SASP 2026</h3>
+                                                                <h3>Presenting SOMA at SASP 2026</h3>
                                 <div class="talk-where"><i class="fa-solid fa-location-dot"></i> Christchurch, New Zealand</div>
-                                <p>Introducing the SOMA library to the social and personality psychology community: why matched active controls matter, and how to use the resource in your own work.</p>
+                                <p>Introduced the SOMA library to the social and personality psychology community: why matched active controls matter, and how to use the resource in your own work.</p>
                             </div>
                         </article>
                         <article class="glass-card talk-row reveal">
                             <div class="talk-date"><b>Nov</b><span>6–7, 2026</span></div>
                             <div class="talk-main">
-                                <span class="flag-upcoming">Upcoming</span>
-                                <h3>Hands-on SOMA workshop — Neuroethics Asia 2026</h3>
+                                                                <h3>Hands-on SOMA workshop — Neuroethics Asia 2026</h3>
                                 <div class="talk-where"><i class="fa-solid fa-location-dot"></i> NUS Centre for Biomedical Ethics, Singapore</div>
-                                <p>A practical session on equity-by-design in mental-health research: what it takes to build materials that are genuinely usable by populations this research usually excludes — and how to work with the library directly.</p>
+                                <p>A practical session on equity-by-design in mental-health research: what it takes to build materials that are genuinely usable by populations this research usually excludes, and how to work with the library directly.</p>
                                 <a class="talk-link" href="https://medicine.nus.edu.sg/cbme/neuroethics-asia-2026/" target="_blank" rel="noopener">Conference website</a>
                             </div>
                         </article>
                         <article class="glass-card talk-row reveal">
                             <div class="talk-date"><b>Oct</b><span>13, 2026</span></div>
                             <div class="talk-main">
-                                <span class="flag-upcoming">Upcoming</span>
-                                <h3>Should AI simulate patients and the public? Can it help citizen science?</h3>
+                                                                <h3>Should AI simulate patients and the public? Can it help citizen science?</h3>
                                 <div class="talk-where"><i class="fa-solid fa-location-dot"></i> PPIE and AI: A Capacity-Building Day · NUS Centre for Biomedical Ethics, Singapore</div>
-                                <p>Afternoon session with Assoc. Prof. Sebastian Porsdam Mann, part of a capacity-building day on Patient and Public Involvement and Engagement (PPIE) in health research and how AI is changing research participation.</p>
-                                <a class="talk-link" href="https://medicine.nus.edu.sg/cbme/ppie-ai-a-capacity-building-day/" target="_blank" rel="noopener">Programme &amp; registration</a>
+                                <p>Afternoon session with Assoc. Prof. Sebastian Porsdam Mann, given as part of a capacity-building day on Patient and Public Involvement and Engagement (PPIE) in health research and how AI is changing research participation.</p>
+                                <a class="talk-link" href="https://medicine.nus.edu.sg/cbme/ppie-ai-a-capacity-building-day/" target="_blank" rel="noopener">Event page</a>
                             </div>
                         </article>
                         <article class="glass-card talk-row reveal">
                             <div class="talk-date"><b>Oct</b><span>7, 2026</span></div>
                             <div class="talk-main">
-                                <span class="flag-upcoming">Upcoming</span>
-                                <h3>SOMA: An open-source, equity-engineered stimulus library for collaborative mindfulness research</h3>
+                                                                <h3>SOMA: An open-source, equity-engineered stimulus library for collaborative mindfulness research</h3>
                                 <div class="talk-where"><i class="fa-solid fa-globe"></i> Big Team Science Conference 2026 (online)</div>
-                                <p>Presenting SOMA to the big team science community: shared, coded materials so that many labs can run, and cite, exactly the same intervention.</p>
-                                <a class="talk-link" href="https://bigteamscienceconference.github.io/registration/" target="_blank" rel="noopener">Register (free, optional fee)</a>
+                                <p>Presented SOMA to the big team science community: shared, coded materials so that many labs can run, and cite, exactly the same intervention.</p>
+                                <a class="talk-link" href="https://bigteamscienceconference.github.io/" target="_blank" rel="noopener">Conference website</a>
                             </div>
                         </article>
                         <article class="glass-card talk-row reveal">
@@ -937,6 +988,7 @@
             }
         };
         const Bubbles = { init() { const container = document.getElementById('bubbles-container'); for (let i = 0; i < 12; i++) { const b = document.createElement('div'); b.classList.add('bubble'); const size = 6 + Math.random() * 18; b.style.width = size + 'px'; b.style.height = size + 'px'; b.style.left = Math.random() * 100 + '%'; b.style.animationDuration = (8 + Math.random() * 14) + 's'; b.style.animationDelay = Math.random() * 10 + 's'; container.appendChild(b); } } };
+        const Holiday = { init() { const d = new Date(), m = d.getMonth(), day = d.getDate(); if (!(m === 11 || (m === 0 && day <= 6))) return; document.documentElement.classList.add('holiday'); if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; const c = document.getElementById('snow-container'); if (!c) return; const glyphs = ['\u2744', '\u2745', '\u2022']; for (let i = 0; i < 28; i++) { const f = document.createElement('span'); f.className = 'flake'; f.textContent = glyphs[i % 3]; f.style.left = Math.random() * 100 + '%'; f.style.fontSize = (8 + Math.random() * 12) + 'px'; f.style.setProperty('--drift', (Math.random() * 80 - 40) + 'px'); f.style.animationDuration = (9 + Math.random() * 10) + 's'; f.style.animationDelay = (-Math.random() * 18) + 's'; c.appendChild(f); } } };
         const Pacer = {
             dot: document.getElementById('pacer-dot'), arc: document.getElementById('pacer-arc'),
             instruction: document.getElementById('pacer-instruction'), timer: document.getElementById('pacer-timer'),
@@ -972,7 +1024,7 @@
             show() { const item = this.items[Math.floor(Math.random() * this.items.length)]; document.getElementById('egg-icon').textContent = item.icon; document.getElementById('egg-title').textContent = item.title; document.getElementById('egg-quote').textContent = item.quote; document.getElementById('egg-source').textContent = '— ' + item.source; this.popup.classList.add('show'); },
             hide() { this.popup.classList.remove('show'); }
         };
-        document.addEventListener('DOMContentLoaded', () => { Theme.init(); MobileMenu.init(); ScrollEffects.init(); Reveal.init(); Tabs.init(); Bubbles.init(); Pacer.init(); EasterEgg.init(); });
+        document.addEventListener('DOMContentLoaded', () => { Theme.init(); MobileMenu.init(); ScrollEffects.init(); Reveal.init(); Tabs.init(); Bubbles.init(); Holiday.init(); Pacer.init(); EasterEgg.init(); });
     })();
     </script>
 </body>
